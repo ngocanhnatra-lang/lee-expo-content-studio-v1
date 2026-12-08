@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b2a">
+<meta name="description" content="LEE – Expo Content Studio: công cụ tác nghiệp và sản xuất nội dung công nghệ, công nghiệp.">
+<title>LEE | Expo Content Studio</title>
+<style>
+:root{--navy:#101b2a;--navy2:#1b2a3d;--gold:#d6a84f;--paper:#f3f5f8;--white:#fff;--ink:#172334;--muted:#687789;--line:#e1e6ed;--green:#21845b;--red:#b94b4b;--shadow:0 8px 24px rgba(16,27,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:90px}
+.top{background:linear-gradient(135deg,var(--navy),#243850);color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:.12em;font-size:24px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#c6d0dc;font-weight:600;margin-top:2px}
+.pill{border:1px solid #64748b;color:#e7edf4;border-radius:99px;padding:5px 10px;font-size:11px}
+.hero{margin-top:22px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:27px;line-height:1.12;margin:7px 0 8px;letter-spacing:-.03em}.sub{color:#c3ceda;font-size:13px;max-width:540px}
+main{padding:16px}
+.view{display:none}.view.active{display:block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.section-head h2{font-size:20px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:11px}
+.stat{min-height:95px}.stat strong{display:block;font-size:27px;letter-spacing:-.04em;margin:6px 0 0}.stat span{font-size:12px;color:var(--muted)}
+.card h3{margin:0 0 9px;font-size:15px}.row{display:flex;gap:9px;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:11px;padding:11px 14px;font-weight:700;font-size:13px}
+.btn.gold{background:var(--gold);color:#182333}.btn.light{background:#edf1f5;color:var(--navy)}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn.small{padding:7px 10px;font-size:12px}.btn.danger{background:#fff0f0;color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+label{display:block;font-size:12px;font-weight:750;margin:11px 0 5px;color:#354458}
+input,textarea,select{width:100%;border:1px solid #d8dfe8;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}
+textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6a84f22}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item strong{font-size:14px}.tag{display:inline-block;border-radius:99px;background:#eef2f6;color:#526174;padding:3px 8px;font-size:10px;font-weight:700}
+.tag.gold{background:#fbf3df;color:#8b6720}.tag.green{background:#e7f5ed;color:#24764f}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13px}
+.progress{height:8px;background:#e9edf2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #101b2a12}
+.nav button{background:none;border:0;color:#7a8796;font-size:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button b{font-size:18px;font-weight:500}.nav button.active{color:var(--navy);font-weight:800}.nav button.active b{color:var(--gold)}
+.notice{background:#fff8e8;border:1px solid #f0dfb5;color:#6e5725;border-radius:12px;padding:11px 12px;font-size:12px;margin-bottom:12px}
+.footer{font-size:11px;color:var(--muted);text-align:center;padding:14px}
+.brandboard{background:var(--navy);color:white;border-radius:16px;padding:22px;margin-bottom:12px}.brandboard .lee{font-size:34px;font-weight:950;letter-spacing:.16em}.brandboard .goldtext{color:var(--gold);font-size:21px;font-weight:850}
+@media(min-width:700px){main{padding:22px 26px}.top{padding:26px 28px;border-radius:0 0 28px 28px}.hero h1{font-size:34px}.grid.four{grid-template-columns:repeat(4,1fr)}.nav{border-radius:16px 16px 0 0}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.top{padding-left:16px;padding-right:16px}main{padding:13px}.grid{gap:8px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="toprow"><div class="brand">LEE.<small>INDUSTRY & TECHNOLOGY</small></div><span class="pill">FIELD EDITION · 2026</span></div>
+  <div class="hero"><div class="eyebrow">EXPO CONTENT STUDIO</div><h1>Nhìn sâu hơn.<br><span style="color:var(--gold)">Hiểu xa hơn.</span></h1><div class="sub">Không gian tác nghiệp cá nhân: nghiên cứu, ghi chép hiện trường, quản lý tư liệu và xuất bản nội dung.</div></div>
+</header>
+<main>
+<section id="dashboard" class="view active">
+  <div class="section-head"><div><div class="eyebrow">WORKSPACE</div><h2>Tổng quan tác nghiệp</h2></div><span class="tag gold">DEFENCE EXPO 2026</span></div>
+  <div class="notice"><b>Nhắc việc:</b> Xác nhận giờ mở cửa, quy định ghi hình và quyền tác nghiệp với Ban tổ chức trước khi đi. Chỉ ghi hình tại khu vực được phép.</div>
+  <div class="grid four">
+    <div class="card stat"><span>Ghi chép</span><strong id="statNotes">0</strong><span>Field notes</span></div>
+    <div class="card stat"><span>Tư liệu</span><strong id="statMedia">0</strong><span>Media records</span></div>
+    <div class="card stat"><span>Nội dung</span><strong id="statContent">0</strong><span>Drafts</span></div>
+    <div class="card stat"><span>Đã xuất bản</span><strong id="statPublished">0</strong><span>Publications</span></div>
+  </div>
+  <div class="card"><div class="between"><h3>Tiến độ chiến dịch</h3><b id="progressText">0%</b></div><div class="progress"><i id="progressBar"></i></div><p class="muted">Tiến độ tính theo số đầu việc đã đánh dấu hoàn thành.</p></div>
+  <div class="card"><h3>Thao tác nhanh</h3><div class="actions"><button class="btn gold" onclick="showView('notes')">＋ Ghi chép hiện trường</button><button class="btn light" onclick="showView('media')">＋ Thêm tư liệu</button><button class="btn light" onclick="showView('content')">＋ Soạn nội dung</button><button class="btn light" onclick="showView('info')">ⓘ Thông tin</button></div></div>
+  <div class="card"><h3>Checklist trước khi xuất phát</h3><div id="checklist"></div></div>
+  <div class="card"><h3>Các module tác nghiệp</h3><div class="actions"><button class="btn light" onclick="showView('research')">Nguồn nghiên cứu</button><button class="btn light" onclick="showView('publishing')">Lịch xuất bản</button><button class="btn light" onclick="showView('settings')">Thương hiệu & backup</button></div></div>
+  <div class="card"><h3>Nguyên tắc biên tập LEE</h3><p class="muted">Tách rõ 3 lớp: (1) điều trực tiếp quan sát; (2) thông tin do đơn vị/nguồn công bố; (3) nhận định cá nhân. Mọi tuyên bố thực tế cần có nguồn kiểm chứng.</p></div>
+</section>
+
+<section id="notes" class="view">
+  <div class="section-head"><div><div class="eyebrow">FIELD NOTES</div><h2>Ghi chép hiện trường</h2></div><span class="tag">01</span></div>
+  <div class="card">
+    <form id="noteForm">
+      <label>Mã ghi chép</label><input id="nCode" placeholder="OBS-001">
+      <div class="formgrid"><div><label>Thời gian</label><input id="nTime" type="datetime-local"></div><div><label>Khu vực / gian trưng bày</label><input id="nArea" placeholder="Tên khu vực"></div></div>
+      <label>Tên sản phẩm / chủ đề</label><input id="nTitle" required placeholder="Ví dụ: UAV trưng bày tại gian ...">
+      <div class="formgrid"><div><label>Đơn vị trưng bày</label><input id="nOrg" placeholder="Tên đơn vị"></div><div><label>Quốc gia</label><input id="nCountry" placeholder="Nếu xác định được"></div></div>
+      <label>Quan sát trực tiếp</label><textarea id="nObserve" placeholder="Chỉ mô tả điều mắt thấy, không suy diễn..."></textarea>
+      <label>Thông tin được công bố / trao đổi</label><textarea id="nClaim" placeholder="Ghi nguyên ý, người cung cấp và bối cảnh..."></textarea>
+      <label>Câu hỏi cần xác minh</label><textarea id="nQuestions" placeholder="Thông tin nào còn thiếu?"></textarea>
+      <label>Góc khai thác nội dung</label><select id="nAngle"><option>Công nghệ</option><option>Công nghiệp</option><option>Kinh tế</option><option>Ứng dụng dân sự</option><option>Trải nghiệm hiện trường</option></select>
+      <label>Liên kết nguồn / mã tư liệu liên quan</label><input id="nRefs" placeholder="SRC-001, MED-001 hoặc URL">
+      <div class="actions" style="margin-top:14px"><button class="btn gold" type="submit">Lưu ghi chép</button><button class="btn light" type="reset">Xóa biểu mẫu</button></div>
+    </form>
+  </div>
+  <div class="card"><div class="between"><h3>Ghi chép đã lưu</h3><span class="tag" id="noteCount">0 mục</span></div><div id="noteList" class="empty">Chưa có ghi chép.</div></div>
+</section>
+
+<section id="media" class="view">
+  <div class="section-head"><div><div class="eyebrow">MEDIA LIBRARY</div><h2>Danh mục tư liệu</h2></div><span class="tag">02</span></div>
+  <div class="notice">Ứng dụng lưu thông tin danh mục, không tải bản gốc ảnh/video lên máy chủ. Hãy giữ file gốc trong thư viện điện thoại hoặc thư mục riêng và sao lưu độc lập.</div>
+  <div class="card"><form id="mediaForm">
+    <label>Mã tư liệu</label><input id="mCode" placeholder="MED-001">
+    <label>Tên file / tên clip</label><input id="mName" required placeholder="IMG_001.jpg hoặc clip-uav-01.mp4">
+    <div class="formgrid"><div><label>Loại</label><select id="mType"><option>Ảnh</option><option>Video</option><option>Âm thanh</option><option>Tài liệu</option></select></div><div><label>Chủ đề liên quan</label><input id="mTopic" placeholder="UAV, radar..."></div></div>
+    <label>Mô tả nội dung</label><textarea id="mDesc" placeholder="Ảnh/video thể hiện điều gì?"></textarea>
+    <label>Quyền ghi hình / sử dụng</label><select id="mPermission"><option>Đã kiểm tra – được phép sử dụng</option><option>Chưa xác minh</option><option>Không được phép công bố</option></select>
+    <label>Vị trí lưu file gốc</label><input id="mLocation" placeholder="Điện thoại / Drive / thư mục...">
+    <button class="btn gold" type="submit" style="margin-top:14px">Lưu danh mục tư liệu</button>
+  </form></div>
+  <div class="card"><div class="between"><h3>Kho tư liệu</h3><span class="tag" id="mediaCount">0 mục</span></div><div id="mediaList" class="empty">Chưa có tư liệu.</div></div>
+</section>
+
+<section id="research" class="view">
+  <div class="section-head"><div><div class="eyebrow">RESEARCH DESK</div><h2>Nghiên cứu & nguồn</h2></div><span class="tag">03</span></div>
+  <div class="card"><form id="sourceForm">
+    <label>Mã nguồn</label><input id="sCode" placeholder="SRC-001">
+    <label>Tên tài liệu / tiêu đề</label><input id="sTitle" required placeholder="Tên bài viết hoặc tài liệu">
+    <label>Cơ quan / tác giả</label><input id="sPublisher" placeholder="Cơ quan công bố">
+    <label>Đường dẫn URL</label><input id="sUrl" type="url" placeholder="https://...">
+    <div class="formgrid"><div><label>Ngày truy cập</label><input id="sDate" type="date"></div><div><label>Độ tin cậy</label><select id="sTrust"><option>Nguồn chính thức</option><option>Nguồn báo chí uy tín</option><option>Nguồn doanh nghiệp</option><option>Chưa kiểm chứng</option></select></div></div>
+    <label>Thông tin có thể sử dụng</label><textarea id="sNote" placeholder="Ghi rõ dữ kiện nào được nguồn hỗ trợ..."></textarea>
+    <button class="btn gold" type="submit" style="margin-top:14px">Lưu nguồn</button>
+  </form></div>
+  <div class="card"><h3>Danh mục nguồn</h3><div id="sourceList" class="empty">Chưa có nguồn.</div></div>
+</section>
+
+<section id="content" class="view">
+  <div class="section-head"><div><div class="eyebrow">CONTENT STUDIO</div><h2>Soạn nội dung</h2></div><span class="tag">04</span></div>
+  <div class="card"><form id="contentForm">
+    <label>Mã nội dung</label><input id="cCode" placeholder="C01">
+    <label>Tiêu đề / chủ đề</label><input id="cTitle" required placeholder="Ví dụ: Đằng sau một chiếc UAV">
+    <div class="formgrid"><div><label>Định dạng</label><select id="cFormat"><option>Facebook – bài phân tích</option><option>TikTok – video ngắn</option><option>YouTube – video dài</option><option>Album ảnh</option></select></div><div><label>Trạng thái</label><select id="cStatus"><option>Ý tưởng</option><option>Đang nghiên cứu</option><option>Đang viết</option><option>Chờ kiểm chứng</option><option>Sẵn sàng đăng</option><option>Đã đăng</option></select></div></div>
+    <label>Hook / câu mở đầu</label><textarea id="cHook" placeholder="Câu hỏi hoặc nhận định mở đầu..."></textarea>
+    <label>Dàn ý / nội dung</label><textarea id="cBody" style="min-height:150px" placeholder="1. Quan sát&#10;2. Dữ kiện và nguồn&#10;3. Giải thích&#10;4. Phân tích&#10;5. Kết luận"></textarea>
+    <label>Nguồn và tư liệu liên quan</label><input id="cRefs" placeholder="SRC-001, OBS-001, MED-001">
+    <div class="actions" style="margin-top:14px"><button class="btn gold" type="submit">Lưu bản nháp</button><button class="btn light" type="button" onclick="copyDraft()">Sao chép nội dung</button></div>
+  </form></div>
+  <div class="card"><h3>Các bản nháp</h3><div id="contentList" class="empty">Chưa có bản nháp.</div></div>
+</section>
+
+<section id="publishing" class="view">
+  <div class="section-head"><div><div class="eyebrow">PUBLISHING TRACKER</div><h2>Lịch xuất bản</h2></div><span class="tag">05</span></div>
+  <div class="card"><form id="pubForm">
+    <label>Nội dung</label><input id="pTitle" required placeholder="Tên bài / video">
+    <div class="formgrid"><div><label>Nền tảng</label><select id="pPlatform"><option>Facebook</option><option>TikTok</option><option>YouTube</option></select></div><div><label>Ngày đăng</label><input id="pDate" type="date"></div></div>
+    <div class="formgrid"><div><label>Trạng thái</label><select id="pStatus"><option>Dự kiến</option><option>Đã lên lịch</option><option>Đã đăng</option></select></div><div><label>URL bài đăng</label><input id="pUrl" type="url" placeholder="https://..."></div></div>
+    <div class="formgrid"><div><label>Lượt xem</label><input id="pViews" type="number" min="0" value="0"></div><div><label>Lượt tương tác</label><input id="pEngage" type="number" min="0" value="0"></div></div>
+    <button class="btn gold" type="submit" style="margin-top:14px">Lưu lịch xuất bản</button>
+  </form></div>
+  <div class="card"><h3>Theo dõi bài đã đăng</h3><div id="pubList" class="empty">Chưa có lịch xuất bản.</div></div>
+</section>
+
+
+<section id="info" class="view">
+  <div class="section-head"><div><div class="eyebrow">EVENT INTELLIGENCE</div><h2>Thông tin triển lãm</h2></div><span class="tag gold">HỒ SƠ NGHIÊN CỨU</span></div>
+  <div class="notice"><b>Phạm vi dữ liệu:</b> Hồ sơ này tổng hợp các nguồn công khai có thể kiểm chứng, cập nhật theo nguồn tìm được đến 08/12/2026. Không phải cơ sở dữ liệu đầy đủ của toàn bộ nhà triển lãm. Danh sách quốc gia/doanh nghiệp được ghi rõ mốc thời gian và mức độ xác nhận.</div>
+  <div class="card">
+    <div class="between"><h3>Tra cứu trong hồ sơ</h3><span class="tag green">Tìm nhanh</span></div>
+    <input id="infoSearch" placeholder="Tìm quốc gia, doanh nghiệp, lĩnh vực, chủ đề...">
+    <div class="actions" style="margin-top:10px">
+      <button class="btn small light info-tab active" data-tab="overview">Tổng quan</button>
+      <button class="btn small light info-tab" data-tab="countries">Quốc gia</button>
+      <button class="btn small light info-tab" data-tab="companies">Doanh nghiệp</button>
+      <button class="btn small light info-tab" data-tab="sectors">Lĩnh vực</button>
+      <button class="btn small light info-tab" data-tab="org">Tổ chức</button>
+      <button class="btn small light info-tab" data-tab="layout">Bố trí</button>
+      <button class="btn small light info-tab" data-tab="stories">Bên lề</button>
+      <button class="btn small light info-tab" data-tab="sources">Nguồn</button>
+    </div>
+  </div>
+  <div id="infoContent"></div>
+</section>
+
+<section id="settings" class="view">
+  <div class="section-head"><div><div class="eyebrow">BRAND & DATA</div><h2>Thương hiệu & dữ liệu</h2></div><span class="tag">06</span></div>
+  <div class="brandboard"><div class="lee">LEE.</div><div style="font-size:11px;letter-spacing:.16em;color:#cbd5e1">INDUSTRY & TECHNOLOGY</div><div class="goldtext" style="margin-top:16px">NHÌN SÂU HƠN.<br>HIỂU XA HƠN.</div><p style="font-size:11px;color:#cbd5e1">Công nghệ · Công nghiệp · Kinh tế · Tương lai</p></div>
+  <div class="card"><h3>Quy chuẩn biên tập</h3><p class="muted">Màu chủ đạo: Navy #101B2A · Gold #D6A84F · Steel #64748B · Light #F2F4F7.</p><p class="muted">Giọng điệu: tò mò, rõ ràng, phân tích có căn cứ. Không biến suy đoán thành sự thật. Không sử dụng tư liệu thuộc khu vực cấm hoặc chưa được phép công bố.</p></div>
+  <div class="card"><h3>Sao lưu & khôi phục</h3><p class="muted">Dữ liệu đang lưu trên trình duyệt của thiết bị này. Xuất file JSON định kỳ và lưu ở nơi an toàn. Không có đồng bộ đám mây tự động.</p><div class="actions"><button class="btn gold" onclick="exportData()">Xuất backup JSON</button><label class="btn light" style="margin:0;cursor:pointer">Nhập backup JSON<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"></label></div></div>
+  <div class="card"><h3>Quản lý dữ liệu</h3><button class="btn danger" onclick="clearData()">Xóa toàn bộ dữ liệu trên thiết bị</button></div>
+  <div class="card"><h3>Giới hạn phiên bản</h3><p class="muted">Đây là bản web app độc lập, lưu dữ liệu cục bộ bằng trình duyệt. Chưa có tài khoản, máy chủ, đồng bộ nhiều thiết bị hay tải media lên cloud. Khi triển khai lên website HTTPS, có thể thêm PWA để cài như ứng dụng.</p></div>
+</section>
+<div class="footer">LEE · INDUSTRY & TECHNOLOGY · FIELD EDITION 2026</div>
+</main>
+<nav class="nav">
+  <button class="active" data-view="dashboard"><b>⌂</b>Tổng quan</button>
+  <button data-view="notes"><b>✎</b>Ghi chép</button>
+  <button data-view="media"><b>▧</b>Tư liệu</button>
+  <button data-view="content"><b>▤</b>Nội dung</button>
+  <button data-view="info"><b>ⓘ</b>Thông tin</button>
+  <button data-view="settings"><b>⚙</b>Khác</button>
+</nav>
+</div>
+<script>
+const KEY='leeExpoStudio_v1';
+const blank=()=>({notes:[],media:[],sources:[],contents:[],publications:[],checks:[]});
+let db=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()}
+function val(x){return document.getElementById(x).value.trim()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+const checks=['Đã xác nhận đăng ký và mã QR tham quan','Đã kiểm tra giờ mở cửa và lối vào với Ban tổ chức','Đã đọc quy định ghi hình và khu vực hạn chế','Điện thoại đủ pin và bộ nhớ','Đã chuẩn bị pin dự phòng / sạc','Đã chuẩn bị mẫu ghi chép và danh sách câu hỏi','Đã chuẩn bị phương án sao lưu tư liệu'];
+function render(){
+ document.getElementById('statNotes').textContent=db.notes.length;
+ document.getElementById('statMedia').textContent=db.media.length;
+ document.getElementById('statContent').textContent=db.contents.length;
+ document.getElementById('statPublished').textContent=db.publications.filter(x=>x.status==='Đã đăng').length;
+ const pct=Math.round((db.checks.length/checks.length)*100);document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('checklist').innerHTML=checks.map((x,i)=>`<div class="item row"><input style="width:19px;height:19px" type="checkbox" ${db.checks.includes(i)?'checked':''} onchange="toggleCheck(${i},this.checked)"><span style="font-size:13px">${esc(x)}</span></div>`).join('');
+ list('noteList','noteCount',db.notes,'title',x=>`<div class="item"><div class="between"><strong>${esc(x.title)}</strong><span class="tag">${esc(x.code)}</span></div><div class="muted">${esc(x.area||'Chưa ghi khu vực')} · ${esc(x.angle)}</div><p class="muted">${esc(x.observe||'Chưa có mô tả')}</p><button class="btn small light" onclick="removeItem('notes','${x.id}')">Xóa</button></div>`);
+ list('mediaList','mediaCount',db.media,'name',x=>`<div class="item"><div class="between"><strong>${esc(x.name)}</strong><span class="tag">${esc(x.type)}</span></div><div class="muted">${esc(x.code)} · ${esc(x.topic)}</div><p class="muted">${esc(x.desc||'')}</p><span class="tag ${x.permission.startsWith('Đã')?'green':'gold'}">${esc(x.permission)}</span> <button class="btn small light" onclick="removeItem('media','${x.id}')">Xóa</button></div>`);
+ list('sourceList',null,db.sources,'title',x=>`<div class="item"><strong>${esc(x.title)}</strong><div class="muted">${esc(x.publisher)} · ${esc(x.trust)}</div>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Mở nguồn ↗</a>`:''}<p class="muted">${esc(x.note||'')}</p><button class="btn small light" onclick="removeItem('sources','${x.id}')">Xóa</button></div>`);
+ list('contentList',null,db.contents,'title',x=>`<div class="item"><div class="between"><strong>${esc(x.title)}</strong><span class="tag">${esc(x.status)}</span></div><div class="muted">${esc(x.code)} · ${esc(x.format)}</div><p class="muted">${esc(x.hook||'')}</p><button class="btn small light" onclick="copyText('${encodeURIComponent(x.title+'\\n\\n'+x.hook+'\\n\\n'+x.body+'\\n\\nNguồn: '+x.refs)}')">Sao chép</button> <button class="btn small light" onclick="removeItem('contents','${x.id}')">Xóa</button></div>`);
+ list('pubList',null,db.publications,'title',x=>`<div class="item"><div class="between"><strong>${esc(x.title)}</strong><span class="tag ${x.status==='Đã đăng'?'green':''}">${esc(x.status)}</span></div><div class="muted">${esc(x.platform)} · ${esc(x.date)}</div><div class="muted">Lượt xem: ${Number(x.views||0).toLocaleString('vi-VN')} · Tương tác: ${Number(x.engage||0).toLocaleString('vi-VN')}</div>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Mở bài đăng ↗</a>`:''}<button class="btn small light" onclick="removeItem('publications','${x.id}')">Xóa</button></div>`);
+}
+function list(el,countEl,arr,key,fn){document.getElementById(el).innerHTML=arr.length?arr.slice().reverse().map(fn).join(''):'<div class="empty">Chưa có dữ liệu.</div>';if(countEl)document.getElementById(countEl).textContent=arr.length+' mục'}
+function toggleCheck(i,on){db.checks=on?[...new Set([...db.checks,i])]:db.checks.filter(x=>x!==i);save()}
+function removeItem(bucket,itemId){if(confirm('Xóa mục này?')){db[bucket]=db[bucket].filter(x=>x.id!==itemId);save()}}
+document.getElementById('noteForm').addEventListener('submit',e=>{e.preventDefault();db.notes.push({id:id('OBS'),code:val('nCode')||id('OBS'),time:val('nTime'),area:val('nArea'),title:val('nTitle'),org:val('nOrg'),country:val('nCountry'),observe:val('nObserve'),claim:val('nClaim'),questions:val('nQuestions'),angle:val('nAngle'),refs:val('nRefs')});e.target.reset();save();alert('Đã lưu ghi chép.')});
+document.getElementById('mediaForm').addEventListener('submit',e=>{e.preventDefault();db.media.push({id:id('MED'),code:val('mCode')||id('MED'),name:val('mName'),type:val('mType'),topic:val('mTopic'),desc:val('mDesc'),permission:val('mPermission'),location:val('mLocation')});e.target.reset();save();alert('Đã lưu danh mục tư liệu.')});
+document.getElementById('sourceForm').addEventListener('submit',e=>{e.preventDefault();db.sources.push({id:id('SRC'),code:val('sCode')||id('SRC'),title:val('sTitle'),publisher:val('sPublisher'),url:val('sUrl'),date:val('sDate'),trust:val('sTrust'),note:val('sNote')});e.target.reset();save();alert('Đã lưu nguồn.')});
+document.getElementById('contentForm').addEventListener('submit',e=>{e.preventDefault();db.contents.push({id:id('CNT'),code:val('cCode')||id('CNT'),title:val('cTitle'),format:val('cFormat'),status:val('cStatus'),hook:val('cHook'),body:val('cBody'),refs:val('cRefs')});e.target.reset();save();alert('Đã lưu bản nháp.')});
+document.getElementById('pubForm').addEventListener('submit',e=>{e.preventDefault();db.publications.push({id:id('PUB'),title:val('pTitle'),platform:val('pPlatform'),date:val('pDate'),status:val('pStatus'),url:val('pUrl'),views:val('pViews'),engage:val('pEngage')});e.target.reset();save();alert('Đã lưu lịch xuất bản.')});
+function copyText(encoded){const t=decodeURIComponent(encoded);if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Đã sao chép.')).catch(()=>prompt('Sao chép nội dung:',t));else prompt('Sao chép nội dung:',t)}
+function copyDraft(){const t=[val('cTitle'),val('cHook'),val('cBody'),'Nguồn: '+val('cRefs')].join('\\n\\n');copyText(encodeURIComponent(t))}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LEE-Expo-Studio-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!confirm('Nhập backup sẽ thay thế dữ liệu hiện tại. Tiếp tục?'))return;db={...blank(),...d};save();alert('Đã khôi phục dữ liệu.')}catch(err){alert('File JSON không hợp lệ.')}};r.readAsText(f);e.target.value=''}
+function clearData(){if(confirm('Xóa toàn bộ ghi chép, nguồn, tư liệu và nội dung trên trình duyệt này? Hãy chắc chắn đã backup.')){db=blank();save();alert('Đã xóa dữ liệu cục bộ.')}}
+
+const infoData = {
+ overview: [
+  {title:"Sự kiện và mục tiêu",tags:"tổng quan sự kiện",body:"Triển lãm Quốc phòng quốc tế Việt Nam 2026 là kỳ thứ ba, do Bộ Quốc phòng chủ trì, tổ chức tại sân bay Gia Lâm, Hà Nội, từ 10–13/12/2026. Thông điệp: “Hòa bình – Hữu nghị – Hợp tác cùng phát triển”. Đây vừa là triển lãm sản phẩm/công nghệ, vừa là hoạt động đối ngoại quốc phòng và kết nối công nghiệp.",source:"https://vietnamdefence.vdi.org.vn/Public/Pages/VeTrienLam/gioi-thieu.aspx"},
+  {title:"Quy mô cập nhật",tags:"quy mô diện tích gian hàng",body:"Theo Báo điện tử Chính phủ ngày 08/12/2026: 318 đầu mối/công ty từ 37 quốc gia đăng ký trưng bày; 17 gian hàng quốc gia; 8.485 m² trong nhà và 5.925 m² ngoài trời. Có 80 đoàn từ 44 quốc gia đăng ký tham dự tính đến 04/12/2026. Đây là hai nhóm thống kê khác nhau: quốc gia có doanh nghiệp trưng bày và quốc gia có đoàn đại biểu.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Thời gian mở cửa cho người dân",tags:"lịch giờ tham quan",body:"Triển lãm diễn ra 10–13/12/2026. Theo thông tin cập nhật của Báo điện tử Chính phủ ngày 08/12: người dân tham quan miễn phí ngày 12/12 từ 09:00–17:00 và ngày 13/12 từ 09:00–15:00. Nên kiểm tra thông báo mới nhất trước khi đi.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"}
+ ],
+ countries: [
+  {title:"37 quốc gia có doanh nghiệp/đầu mối đăng ký trưng bày",tags:"quốc gia 37 nước gian hàng quốc gia",body:"Số liệu tổng hợp được Báo điện tử Chính phủ công bố ngày 08/12/2026: 318 đầu mối/công ty từ 37 quốc gia đăng ký trưng bày và 17 gian hàng quốc gia. Nguồn công khai đã truy cập chưa cung cấp danh sách đầy đủ tên 37 quốc gia; không nên tự suy đoán danh sách.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Các quốc gia được nêu đích danh trong thông tin đăng ký sớm",tags:"Mỹ Hoa Kỳ Anh Pháp Đức Trung Quốc Ấn Độ Nga Thổ Nhĩ Kỳ Israel",body:"Thông tin của Ban tổ chức ngày 24/09/2026 nêu ví dụ các quốc gia có doanh nghiệp đăng ký gồm Trung Quốc, Ấn Độ, Nga, Mỹ, Anh, Pháp, Đức, Thổ Nhĩ Kỳ và Israel. Đây là ví dụ từ một mốc cập nhật sớm, không phải danh sách đầy đủ cuối cùng.",source:"https://vietnamdefence.vdi.org.vn/bao-chi/tin-tuc-cap-nhat-vie/da-co-134-dau-moi-cong-ty-tu-32-quoc-gia-dang-ky-t-d22-t91.html"},
+  {title:"80 đoàn đại biểu từ 44 quốc gia",tags:"đoàn đại biểu quốc tế 44 nước ngoại giao",body:"Tính đến 04/12/2026, Ban tổ chức tiếp nhận đăng ký 80 đoàn từ 44 quốc gia, gồm 9 đoàn cấp Bộ trưởng, 4 đoàn cấp Tổng Tư lệnh/Tư lệnh lực lượng quốc phòng, 12 đoàn cấp Thứ trưởng/Quốc vụ khanh hoặc tương đương và 55 đoàn cấp khác/được ủy quyền. Đây là đoàn khách, không đồng nhất với số quốc gia có gian hàng.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Nhóm ADMM+ trong thông tin giới thiệu",tags:"ASEAN Australia Trung Quốc Ấn Độ Nhật Bản New Zealand Nga Hàn Quốc Hoa Kỳ",body:"Trang giới thiệu triển lãm liệt kê nhóm ADMM+ gồm 10 nước ASEAN và 8 đối tác: Australia, Trung Quốc, Ấn Độ, Nhật Bản, New Zealand, Nga, Hàn Quốc và Hoa Kỳ. Đây là mô tả nhóm đối tác trong hồ sơ giới thiệu, không xác nhận tất cả đều có gian hàng.",source:"https://vietnamdefence.vdi.org.vn/Public/Pages/VeTrienLam/gioi-thieu.aspx"}
+ ],
+ companies: [
+  {title:"Viettel",tags:"Việt Nam công nghiệp quốc phòng viễn thông điện tử",body:"Đơn vị công nghiệp quốc phòng và công nghệ của Việt Nam. Báo Công Thương ngày 06/12/2026 cho biết Viettel dự kiến giới thiệu hơn 240 sản phẩm tại triển lãm, trải từ giải pháp y tế số đến pháo tự hành 152 mm. Hãy phân biệt sản phẩm được giới thiệu, sản phẩm đang nghiên cứu và sản phẩm đã trang bị.",source:"https://amp.congthuong.vn/viettel-mang-gi-den-trien-lam-quoc-phong-quoc-te-viet-nam-2026-484043.html"},
+  {title:"GAET – Tổng công ty Kinh tế Kỹ thuật Công nghiệp Quốc phòng",tags:"Việt Nam đơn vị thực hiện logistics xúc tiến thương mại",body:"Đơn vị thực hiện triển lãm, hỗ trợ xúc tiến thương mại, mời đối tác, vận động tài trợ và điều phối một số hoạt động trưng bày. GAET cũng công bố hồ sơ giới thiệu riêng về vai trò của mình tại sự kiện.",source:"https://gaet.com.vn/vietnam-defence-2026"},
+  {title:"Tổng công ty Tân Cảng Sài Gòn",tags:"Việt Nam cảng biển logistics",body:"Được nêu trong thông tin về các đơn vị tham gia không gian giới thiệu kinh tế – quốc phòng và trải nghiệm công nghệ, cảng biển, logistics. Đây là góc khai thác phù hợp để phân tích công nghệ hậu cần và kinh tế biển.",source:"https://congthuong.vn/cac-bo-nganh-mang-san-pham-tieu-bieu-den-trien-lam-quoc-phong-quoc-te-484167.html"},
+  {title:"MB – Ngân hàng TMCP Quân đội",tags:"Việt Nam ngân hàng tài chính",body:"Được nêu trong nhóm đơn vị tham gia không gian giới thiệu sản phẩm kinh tế – quốc phòng. Có thể khai thác câu chuyện hệ sinh thái doanh nghiệp quân đội và dịch vụ tài chính, nhưng cần kiểm chứng riêng từng sản phẩm trưng bày.",source:"https://congthuong.vn/cac-bo-nganh-mang-san-pham-tieu-bieu-den-trien-lam-quoc-te-484167.html"},
+  {title:"Tổng công ty Đông Bắc và các đơn vị kinh tế – quốc phòng",tags:"Việt Nam doanh nghiệp quốc phòng kinh tế",body:"Tổng công ty Đông Bắc xuất hiện trong nhóm nhà tài trợ chính/đơn vị đồng hành được GAET giới thiệu. Các đơn vị khác được bài Công Thương nêu gồm Binh đoàn 15, 16, 20; Trung tâm Nhiệt đới Việt – Nga; Viện Khoa học và Công nghệ quân sự; Tổng công ty Hợp tác kinh tế/Quân khu 4.",source:"https://gaet.com.vn/vietnam-defence-2026"},
+  {title:"Các doanh nghiệp/đơn vị được nêu trong hồ sơ khách tham quan",tags:"VAXUCO Thái Sơn Tecapro ELINCO HITACO Viettel GAET",body:"Trang giới thiệu chính thức liệt kê Viettel, Tổng công ty Tân Cảng Sài Gòn, GAET, VAXUCO, Tổng công ty Thái Sơn, Tecapro, ELINCO và HITACO trong nhóm doanh nghiệp quốc phòng/đơn vị thuộc hệ sinh thái tham dự. Việc được nêu trong hồ sơ khách tham quan không tự động chứng minh có gian hàng riêng.",source:"https://vietnamdefence.vdi.org.vn/Public/Pages/VeTrienLam/gioi-thieu.aspx"},
+  {title:"Nhà sản xuất nước ngoài – cần xác minh tại hiện trường",tags:"Mỹ C-130J HIMARS M777 Stryker nhà sản xuất",body:"Thông tin đăng ký sớm của Ban tổ chức nêu một số khí tài Mỹ dự kiến trưng bày ngoài trời như C-130J, HIMARS, M777 và Stryker. Nguồn được truy cập ở đây không xác nhận rõ pháp nhân/nhà sản xuất đứng gian hàng cho từng sản phẩm. Ghi tên công ty theo bảng tên thực tế và tài liệu chính thức tại gian hàng, không suy đoán.",source:"https://vietnamdefence.vdi.org.vn/bao-chi/tin-tuc-cap-nhat-vie/da-co-134-dau-moi-cong-ty-tu-32-quoc-gia-dang-ky-t-d22-t91.html"}
+ ],
+ sectors: [
+  {title:"Hàng không – Không quân",tags:"máy bay tiêm kích trực thăng UAV máy bay huấn luyện",body:"Nhóm trưng bày gồm máy bay tiêm kích, trực thăng, máy bay huấn luyện, UAV/drone và các hệ thống liên quan. Góc phân tích: hệ sinh thái động cơ, vật liệu, cảm biến, điện tử hàng không, phần mềm và bảo dưỡng.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Hải quân",tags:"tàu ngầm tàu chiến tàu bổ trợ sonar ngư lôi",body:"Danh mục công bố gồm tàu ngầm, tàu chiến, tàu bổ trợ, phương tiện không người lái trên biển, sonar, thiết bị quan sát dưới nước, ngư lôi và hệ thống liên quan. Tập trung giải thích vai trò công nghệ và công nghiệp đóng tàu, điện tử hàng hải ở mức công khai.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Lục quân",tags:"xe tăng xe thiết giáp pháo pháo tự hành MLRS",body:"Danh mục công bố gồm vũ khí bộ binh, pháo, pháo tự hành, pháo phản lực, xe tăng, xe thiết giáp, xe vận tải và thiết bị công binh. Góc phân tích: cơ khí chính xác, động lực, vật liệu, quang điện tử và bảo đảm kỹ thuật.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Phòng không – Radar – Tác chiến điện tử",tags:"phòng không radar tác chiến điện tử chống UAV",body:"Các nhóm được nêu gồm hệ thống phòng không, radar cảnh giới/điều khiển hỏa lực, thiết bị tác chiến điện tử và giải pháp phòng chống UAV. Chỉ mô tả chức năng ở mức phổ thông, dựa trên tài liệu được phép công bố.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Thông tin liên lạc – C5I – An ninh mạng",tags:"C5I thông tin liên lạc tác chiến mạng cyber",body:"Triển lãm công bố các nhóm thiết bị thông tin liên lạc, hệ thống C5I và hệ thống tác chiến không gian mạng. Có thể giải thích vai trò kết nối, chỉ huy, chia sẻ dữ liệu và an toàn thông tin ở mức khái quát.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Robot – Hệ thống không người lái",tags:"robot UAV UGV USV UUV không người lái",body:"Danh mục chính thức đề cập robot trinh sát/chiến đấu trên không, mặt đất, mặt nước và dưới nước. Góc nội dung: cảm biến, tự động hóa, điều khiển từ xa, AI và ứng dụng dân sự như cứu hộ, khảo sát, logistics.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"An ninh công cộng – Hậu cần – Quân y",tags:"sinh trắc học biên giới cứu hộ quân y hậu cần mô phỏng",body:"Bao gồm sinh trắc học, an ninh biên giới, cứu hộ cứu nạn, bảo hộ, trang thiết bị hậu cần, quân y, huấn luyện và mô phỏng. Đây là nhóm có nhiều ứng dụng lưỡng dụng và dân sự.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"}
+ ],
+ org: [
+  {title:"Cơ quan chủ trì: Bộ Quốc phòng",tags:"ban tổ chức sơ đồ tổ chức",body:"Bộ Quốc phòng là cơ quan chủ trì triển lãm.",source:"https://vietnamdefence.vdi.org.vn/vi/ban-to-chuc.html"},
+  {title:"Các đơn vị tổ chức",tags:"Bộ Tổng tham mưu Tổng cục Công nghiệp Quốc phòng Cục Đối ngoại Cục Tuyên huấn",body:"Bộ Tổng tham mưu; Tổng cục Công nghiệp Quốc phòng; Cục Đối ngoại; Cục Tuyên huấn. Chức năng công khai: Bộ Tổng tham mưu đảm nhiệm tham mưu/chỉ huy điều hành quân đội; Tổng cục Công nghiệp Quốc phòng tham mưu và quản lý phát triển công nghiệp quốc phòng; Cục Đối ngoại phụ trách hội nhập và đối ngoại quốc phòng; Cục Tuyên huấn phụ trách công tác tuyên huấn.",source:"https://vietnamdefence.vdi.org.vn/vi/ban-to-chuc.html"},
+  {title:"Đơn vị thực hiện: GAET",tags:"GAET thực hiện xúc tiến thương mại tổ chức",body:"Tổng công ty Kinh tế Kỹ thuật Công nghiệp Quốc phòng (GAET) là đơn vị thực hiện, hỗ trợ xúc tiến thương mại và các công việc tổ chức theo thông tin công khai.",source:"https://vietnamdefence.vdi.org.vn/vi/ban-to-chuc.html"},
+  {title:"Sơ đồ tổ chức dạng công khai",tags:"cơ cấu tổ chức hierarchy",body:"BỘ QUỐC PHÒNG (chủ trì) → BỘ TỔNG THAM MƯU / TỔNG CỤC CÔNG NGHIỆP QUỐC PHÒNG / CỤC ĐỐI NGOẠI / CỤC TUYÊN HUẤN (đơn vị tổ chức) → GAET (đơn vị thực hiện). Đây là sơ đồ vai trò tổ chức sự kiện theo website chính thức, không phải sơ đồ chỉ huy tác chiến.",source:"https://vietnamdefence.vdi.org.vn/vi/ban-to-chuc.html"}
+ ],
+ layout: [
+  {title:"Bảy khu vực chức năng",tags:"sơ đồ mặt bằng bố trí 7 khu",body:"Theo GAET, khu vực triển lãm gồm: (1) trưng bày ngoài trời; (2) trưng bày trong nhà; (3) trải nghiệm quốc phòng và trò chơi quân sự; (4) sản phẩm kinh tế – quốc phòng và văn hóa ba miền; (5) đón tiếp khách VIP; (6) khán đài và sân biểu diễn; (7) khu vực chung. Đây là phân khu công khai cấp tổng thể.",source:"https://gaet.com.vn/vietnam-defence-2026"},
+  {title:"Quy mô mặt bằng",tags:"123800 24700 23500 mét vuông",body:"Khu vực tổ chức khoảng 123.800 m². Báo điện tử Chính phủ nêu khu trưng bày ngoài trời khoảng 24.700 m² và trong nhà khoảng 23.500 m². Các phần diện tích còn lại dành cho trải nghiệm, không gian kinh tế – văn hóa, đón tiếp, biểu diễn và tiện ích.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Sơ đồ gian trong nhà và phân khu chức năng",tags:"bản đồ sơ đồ map floor plan",body:"Ban tổ chức công bố hai hình: sơ đồ gian triển lãm trong nhà và sơ đồ phân khu chức năng. Mở trang sơ đồ chính thức để xem bản đồ gốc; ứng dụng không tự vẽ lại vị trí gian hàng vì cần tránh làm sai lệch sơ đồ hoặc tạo ra chỉ dẫn an ninh không được công bố.",source:"https://vietnamdefence.vdi.org.vn/vi/so-do-trien-lam.html"},
+  {title:"Lưu ý về bố trí và ghi hình",tags:"quy định an ninh khu vực hạn chế",body:"Chỉ sử dụng sơ đồ và tuyến tham quan do Ban tổ chức công bố cho khách. Không suy đoán khu vực an ninh, luồng di chuyển của lực lượng, vị trí bảo vệ hoặc bố trí tác chiến. Tuân thủ biển báo và hướng dẫn tại chỗ.",source:"https://vietnamdefence.vdi.org.vn/vi/so-do-trien-lam.html"}
+ ],
+ stories: [
+  {title:"Cảm hứng Thánh Gióng – từ truyền thuyết đến công nghiệp quốc phòng",tags:"Thánh Gióng văn hóa khai mạc Bay lên Việt Nam",body:"Chương trình khai mạc mang chủ đề “Bay lên Việt Nam”, lấy cảm hứng từ Thánh Gióng, chia thành “Sức mạnh Việt Nam” và “Bay lên Việt Nam”. Theo Báo điện tử Chính phủ, chương trình có khoảng 2.500 cán bộ, chiến sĩ, nghệ sĩ và diễn viên. Đây là câu chuyện kết nối lịch sử, văn hóa, tinh thần tự lực và khát vọng công nghệ.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Màn bay chào mừng: trực thăng phối hợp UAV",tags:"trực thăng UAV trình diễn khai mạc",body:"Tin TTXVN ngày 08/12 cho biết đội hình trực thăng hợp luyện được điều chỉnh tăng từ 7 lên 9 chiếc; phần trình diễn có phối hợp lực lượng trực thăng và UAV. Nên cập nhật theo tin mới nhất, không dùng số liệu dự kiến cũ nếu đã có thay đổi.",source:"https://happyvietnam.vnanet.vn/vi/trien-lam-quoc-phong-quoc-te-viet-nam-2026-tang-cuong-truc-thang-bay-chao-mung-tai-le-khai-mac"},
+  {title:"Trải nghiệm mô phỏng MiG-21, XCB-01 và TT-400TP",tags:"trải nghiệm thực tế ảo mô phỏng",body:"Bài VnExpress đề cập trải nghiệm thực tế ảo lái MiG-21 và bắn súng mô phỏng. Báo Công Thương nêu thêm trải nghiệm mô phỏng điều khiển xe chiến đấu bộ binh XCB-01 và tàu pháo TT-400TP. Kiểm tra điều kiện tham gia và khu vực trải nghiệm khi đến nơi.",source:"https://vnexpress.net/nguoi-dan-se-lan-dau-trai-nghiem-lai-mig-21-tai-trien-lam-quoc-phong-5152890.html"},
+  {title:"Không gian kinh tế – quốc phòng và văn hóa ba miền",tags:"sản phẩm kinh tế quốc phòng văn hóa ba miền",body:"Không gian này giới thiệu sản phẩm kinh tế – quốc phòng, thương hiệu quốc gia và sản phẩm làng nghề vùng miền. Có thể làm câu chuyện về công nghệ lưỡng dụng, logistics, sản xuất và kết nối doanh nghiệp.",source:"https://dangcongsan.vn/boquocphong/tin-tuc-hoat-dong/trien-lam-quoc-phong-quoc-te-viet-nam-2026-se-dien-ra-tai-san-bay-gia-lam-ha-noi.html"},
+  {title:"Hội thảo khoa học và hợp tác công nghiệp quốc phòng",tags:"hội thảo khoa học đổi mới sáng tạo hợp tác quốc tế",body:"Hội thảo khoa học dự kiến ngày 11/12 với chủ đề “Hợp tác quốc tế phát triển khoa học, công nghệ, đổi mới sáng tạo vì hòa bình và phát triển bền vững”; đồng thời có hội thảo hợp tác công nghiệp quốc phòng Việt Nam với các nước và các phiên chuyên đề.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"Từ triển lãm 2022, 2024 đến 2026: quy mô tăng",tags:"lịch sử triển lãm 2022 2024 2026",body:"Kỳ 2026 là lần thứ ba Việt Nam tổ chức triển lãm, tiếp nối các kỳ 2022 và 2024. Có thể so sánh quy mô, nhóm ngành, số doanh nghiệp và cách giới thiệu sản phẩm qua từng kỳ, nhưng phải dùng số liệu cùng phương pháp thống kê và cùng mốc chốt.",source:"https://dangcongsan.vn/boquocphong/tin-tuc-hoat-dong/trien-lam-quoc-phong-quoc-te-viet-nam-2026-se-dien-ra-tai-san-bay-gia-lam-ha-noi.html"}
+ ],
+ sources: [
+  {title:"Cổng thông tin chính thức VNDefenceExpo 2026",tags:"official website ban tổ chức",body:"Trang tổng hợp: giới thiệu, ban tổ chức, sơ đồ triển lãm, lĩnh vực trưng bày, hội thảo, tin tức, thư viện ảnh và đăng ký báo chí.",source:"https://vietnamdefence.vdi.org.vn/Public/Pages/trang-chu.aspx"},
+  {title:"Báo điện tử Chính phủ – số liệu và lịch 08/12/2026",tags:"chính phủ quy mô lịch 37 quốc gia 318 doanh nghiệp",body:"Nguồn cập nhật mới về số lượng đơn vị, quốc gia, diện tích, lịch mở cửa, chương trình và hoạt động.",source:"https://xaydungchinhsach.chinhphu.vn/ngay-10-12-khai-mac-trien-lam-quoc-phong-quoc-te-viet-nam-2026-119261207141824222.htm"},
+  {title:"GAET – hồ sơ triển lãm và vai trò đơn vị thực hiện",tags:"GAET khu vực tổ chức nhà tài trợ",body:"Nguồn của đơn vị thực hiện, hữu ích cho thông tin bảy khu vực và công tác xúc tiến thương mại.",source:"https://gaet.com.vn/vietnam-defence-2026"},
+  {title:"Bộ Quốc phòng / Ban tổ chức – Ban tổ chức",tags:"ban tổ chức cơ cấu vai trò",body:"Trang giải thích vai trò của Bộ Tổng tham mưu, Tổng cục Công nghiệp Quốc phòng, Cục Đối ngoại, Cục Tuyên huấn và GAET.",source:"https://vietnamdefence.vdi.org.vn/vi/ban-to-chuc.html"},
+  {title:"Bộ Quốc phòng / Ban tổ chức – Lĩnh vực trưng bày",tags:"ngành lĩnh vực quân sự",body:"Danh mục chính thức các lĩnh vực công nghệ và trang thiết bị.",source:"https://vietnamdefence.vdi.org.vn/vi/linh-vuc-trung-bay.html"},
+  {title:"Bộ Quốc phòng / Ban tổ chức – Sơ đồ triển lãm",tags:"sơ đồ mặt bằng phân khu gian hàng",body:"Trang có sơ đồ gian trong nhà và sơ đồ phân khu chức năng.",source:"https://vietnamdefence.vdi.org.vn/vi/so-do-trien-lam.html"},
+  {title:"Công Thương – Các bộ, ngành mang sản phẩm",tags:"doanh nghiệp kinh tế quốc phòng trải nghiệm",body:"Bài viết về các đơn vị tham gia không gian kinh tế – quốc phòng, trải nghiệm cảng biển, logistics và công nghệ.",source:"https://congthuong.vn/cac-bo-nganh-mang-san-pham-tieu-bieu-den-trien-lam-quoc-phong-quoc-te-484167.html"},
+  {title:"Công Thương – Viettel tại triển lãm",tags:"Viettel 240 sản phẩm",body:"Thông tin về nhóm sản phẩm Viettel dự kiến giới thiệu tại triển lãm.",source:"https://amp.congthuong.vn/viettel-mang-gi-den-trien-lam-quoc-phong-quoc-te-viet-nam-2026-484043.html"},
+  {title:"TTXVN – trực thăng và UAV",tags:"trình diễn trực thăng UAV",body:"Cập nhật về đội hình bay chào mừng và nội dung phối hợp trực thăng – UAV.",source:"https://happyvietnam.vnanet.vn/vi/trien-lam-quoc-phong-quoc-te-viet-nam-2026-tang-cuong-truc-thang-bay-chao-mung-tai-le-khai-mac"}
+ ]
+};
+let activeInfoTab='overview';
+function renderInfo(){
+ const host=document.getElementById('infoContent'); if(!host)return;
+ const q=(document.getElementById('infoSearch')?.value||'').toLowerCase().trim();
+ let data=infoData[activeInfoTab]||[];
+ if(q)data=data.filter(x=>(x.title+' '+x.tags+' '+x.body).toLowerCase().includes(q));
+ const renderCard=x=>`<div class="item"><div class="between"><strong>${esc(x.title)}</strong><span class="tag">${activeInfoTab==='sources'?'Nguồn':'Hồ sơ'}</span></div><p class="muted" style="white-space:pre-line">${esc(x.body)}</p><div class="actions"><a class="btn small light" href="${esc(x.source)}" target="_blank" rel="noopener">Mở nguồn ↗</a><button class="btn small outline" onclick="saveInfoAsSource('${encodeURIComponent(x.title)}','${encodeURIComponent(x.source)}','${encodeURIComponent(x.body)}')">Lưu vào Research</button></div></div>`;
+ let extra='';
+ if(activeInfoTab==='overview')extra=`<div class="grid"><div class="card stat"><span>Đơn vị đăng ký trưng bày</span><strong>318</strong><span>từ 37 quốc gia</span></div><div class="card stat"><span>Gian hàng quốc gia</span><strong>17</strong><span>theo báo cáo 08/12</span></div><div class="card stat"><span>Đoàn đại biểu</span><strong>80</strong><span>từ 44 quốc gia (04/12)</span></div><div class="card stat"><span>Diện tích tổng thể</span><strong>123.800</strong><span>m²</span></div></div>`;
+ if(activeInfoTab==='org')extra=`<div class="card"><h3>Sơ đồ vai trò tổ chức công khai</h3><div class="card" style="background:#101b2a;color:white;text-align:center"><b>BỘ QUỐC PHÒNG</b><div class="muted" style="color:#d6dce4">Cơ quan chủ trì</div></div><div class="grid"><div class="card"><b>Bộ Tổng tham mưu</b></div><div class="card"><b>Tổng cục Công nghiệp Quốc phòng</b></div><div class="card"><b>Cục Đối ngoại</b></div><div class="card"><b>Cục Tuyên huấn</b></div></div><div class="card" style="background:#fbf3df"><b>GAET</b><div class="muted">Đơn vị thực hiện</div></div><p class="muted">Sơ đồ vai trò tổ chức sự kiện, không phải sơ đồ chỉ huy tác chiến.</p></div>`;
+ if(activeInfoTab==='layout')extra=`<div class="card"><h3>Sơ đồ mặt bằng do Ban tổ chức công bố</h3><p class="muted">Mở sơ đồ gốc để xem vị trí các phân khu và gian hàng trong nhà. Ứng dụng không tự phỏng đoán hoặc dựng lại các khu vực không được công bố.</p><a class="btn gold" href="https://vietnamdefence.vdi.org.vn/vi/so-do-trien-lam.html" target="_blank" rel="noopener">Mở sơ đồ chính thức ↗</a></div>`;
+ if(activeInfoTab==='countries')extra=`<div class="notice">Lưu ý: “37 quốc gia có đơn vị đăng ký trưng bày” và “44 quốc gia có đoàn đại biểu đăng ký” là hai chỉ số khác nhau, khác mốc thống kê. Nguồn công khai đã rà soát chưa cho thấy danh sách đầy đủ tên 37 nước.</div>`;
+ if(activeInfoTab==='companies')extra=`<div class="notice">Danh sách bên dưới là các doanh nghiệp/đơn vị được nguồn công khai nhắc đến, không phải danh sách đầy đủ 318 đơn vị đăng ký. Việc xuất hiện trong hồ sơ khách tham quan không đồng nghĩa chắc chắn có gian hàng riêng.</div>`;
+ host.innerHTML=extra+`<div class="card"><div class="between"><h3>${({overview:'Thông tin cốt lõi',countries:'Hồ sơ quốc gia',companies:'Doanh nghiệp & đơn vị',sectors:'Lĩnh vực trưng bày',org:'Cơ cấu tổ chức',layout:'Mặt bằng & bố trí',stories:'Câu chuyện bên lề',sources:'Thư viện nguồn'})[activeInfoTab]}</h3><span class="tag">${data.length} mục</span></div>${data.length?data.map(renderCard).join(''):'<div class="empty">Không tìm thấy nội dung phù hợp trong mục này.</div>'}</div><div class="card"><h3>Tìm thêm thông tin trên web</h3><p class="muted">Tìm kiếm ngoài hồ sơ đã lưu. Kết quả mở trong trình duyệt; hãy kiểm chứng nguồn trước khi đưa vào bài viết.</p><div class="actions"><a class="btn small light" target="_blank" rel="noopener" href="https://www.google.com/search?q=Tri%E1%BB%83n+l%C3%A3m+Qu%E1%BB%91c+ph%C3%B2ng+Vi%E1%BB%87t+Nam+2026">Tìm sự kiện ↗</a><a class="btn small light" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Avietnamdefence.vdi.org.vn+2026+doanh+nghi%E1%BB%87p">Tìm trên website chính thức ↗</a><a class="btn small light" target="_blank" rel="noopener" href="https://news.google.com/search?q=Tri%E1%BB%83n%20l%C3%A3m%20Qu%E1%BB%91c%20ph%C3%B2ng%202026">Google News ↗</a></div></div>`;
+}
+document.querySelectorAll('.info-tab').forEach(b=>b.addEventListener('click',()=>{activeInfoTab=b.dataset.tab;document.querySelectorAll('.info-tab').forEach(x=>x.classList.toggle('active',x===b));renderInfo()}));
+document.getElementById('infoSearch')?.addEventListener('input',renderInfo);
+function saveInfoAsSource(title,url,note){db.sources.push({id:id('SRC'),code:id('SRC'),title:decodeURIComponent(title),publisher:'Hồ sơ nghiên cứu LEE – nguồn công khai',url:decodeURIComponent(url),date:new Date().toISOString().slice(0,10),trust:'Nguồn chính thức',note:decodeURIComponent(note)});save();alert('Đã lưu mục này vào Research Desk.')}
+
+render();
+renderInfo();
+</script>
+</body>
+</html>
